@@ -17,6 +17,20 @@ ApplyTrack is a web-based application that helps users manage and track their jo
 - View application notes.
 - Dashboard statistics.
 
+## Application Screenshots
+
+### Dashboard
+![ApplyTrack Dashboard](screenshots/dashboard.png)
+
+### Add Application
+![Add Application](screenshots/add-application.png)
+
+
+
+### Application Notes
+![Application Notes](screenshots/application-notes.png)
+
+
 ## Technology Stack
 
 **Frontend**
