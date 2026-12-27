@@ -35,7 +35,7 @@ ApplyTrack is a web-based application that helps users manage and track their jo
 ## Project Structure
 
 ```text
-New folder (4)/
+ApplyTrack/
 ├── database/
 │   ├── db.py
 │   └── applytrack.db
@@ -55,7 +55,7 @@ New folder (4)/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/thungeshgt-stack/ApplyTrack.git
 ```
 
 ### 2. Navigate into the project
