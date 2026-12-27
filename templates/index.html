@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApplyTrack | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2>ApplyTrack<span>.</span></h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#applications">Applications</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Internship Tracker
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Track your career opportunities.</p>
+                </div>
+
+                <button id="addButton">+ Add Application</button>
+            </header>
+
+<!-- Add Application Form -->
+<section class="form-section" id="formSection" hidden>
+
+    <h2>Add New Application</h2>
+
+    <form id="applicationForm">
+
+        <input
+            type="text"
+            id="companyName"
+            placeholder="Company Name"
+            required
+        >
+
+        <input
+            type="text"
+            id="role"
+            placeholder="Job Role"
+            required
+        >
+
+        <input
+            type="text"
+            id="location"
+            placeholder="Location"
+        >
+
+        <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interview Scheduled">Interview Scheduled</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+
+        <div class="form-buttons">
+            <button type="submit">Save Application</button>
+            <button type="button" id="cancelButton">Cancel</button>
+        </div>
+
+    </form>
+
+</section>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Applications</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Applied</p>
+                    <h2 id="appliedCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Interviews</p>
+                    <h2 id="interviewCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Offers</p>
+                    <h2 id="offerCount">0</h2>
+                </div>
+
+            </section>
+
+            <section class="applications-section" id="applications">
+
+                
+<div class="section-heading">
+    <div>
+        <h2>My Applications</h2>
+        <p>Manage and monitor your applications.</p>
+    </div>
+</div>
+
+<div class="toolbar">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search company or role..."
+    >
+
+    <select id="filterStatus">
+        <option value="All">All Applications</option>
+        <option value="Applied">Applied</option>
+        <option value="Interview Scheduled">Interview Scheduled</option>
+        <option value="Offer">Offer</option>
+        <option value="Rejected">Rejected</option>
+    </select>
+<select id="sortApplications">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+    <option value="company-asc">Company (A–Z)</option>
+    <option value="company-desc">Company (Z–A)</option>
+</select>
+</div>
+
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+    <tr>
+        <th>Company</th>
+        <th>Role</th>
+        <th>Location</th>
+        <th>Applied Date</th>
+        <th>Interview Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                        <tbody id="applicationTable">
+                            <tr>
+                                <td colspan="5">Loading applications...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination">
+    <button id="previousPage">Previous</button>
+    <span id="pageInfo">Page 1</span>
+    <button id="nextPage">Next</button>
+</div>
+                </div>
+
+            </section>
+
+<!-- EDIT APPLICATION FORM -->
+<section class="form-section" id="editFormSection" hidden>
+
+    <h2>Edit Application</h2>
+
+    <form id="editApplicationForm">
+
+        <input type="hidden" id="editApplicationId">
+
+        <div>
+            <label for="editCompanyName">Company Name</label>
+            <input type="text" id="editCompanyName" required>
+        </div>
+
+        <div>
+            <label for="editRole">Job Role</label>
+            <input type="text" id="editRole" required>
+        </div>
+
+        <div>
+            <label for="editLocation">Location</label>
+            <input type="text" id="editLocation">
+        </div>
+
+        <div>
+            <label for="editStatus">Status</label>
+            <select id="editStatus">
+                <option value="Applied">Applied</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="editAppliedDate">Applied Date</label>
+            <input type="date" id="editAppliedDate">
+        </div>
+
+        <div>
+            <label for="editInterviewDate">Interview Date</label>
+            <input type="date" id="editInterviewDate">
+        </div>
+
+        <div>
+            <label for="editNotes">Notes</label>
+            <textarea id="editNotes" rows="3"></textarea>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit">Save Changes</button>
+            <button type="button" id="cancelEditButton">Cancel</button>
+        </div>
+
+    </form>
+
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+<!-- Application Details Modal -->
+<div id="notesModal" class="modal">
+    <div class="modal-content">
+        <h2>Application Notes</h2>
+        <p id="notesContent"></p>
+        <button id="closeNotesButton">Close</button>
+    </div>
+</div>
+</body>
+</html>
